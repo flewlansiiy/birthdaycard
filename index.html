@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, April 💜</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div class="bg-glow"></div>
+    <div id="stars-container"></div>
+
+    <div class="scene">
+        <div class="envelope-wrap" id="env" onclick="openEnvelope()">
+
+            <!-- Envelope -->
+            <div class="envelope">
+                <div class="env-body">
+                    <div class="env-left-tri"></div>
+                    <div class="env-right-tri"></div>
+                    <div class="env-bottom-tri"></div>
+                </div>
+                <div class="wax-seal">
+                    <div class="seal-circle">♡</div>
+                </div>
+                <div class="env-flap">
+                    <div class="env-flap-inner"></div>
+                    <div class="env-flap-back"></div>
+                </div>
+            </div>
+
+            <!-- Card (sibling to envelope, overlays it on open) -->
+            <div class="card-container" id="card-container">
+                <div class="card" id="card" onclick="flipCard(event)">
+                    <div class="card-inner">
+
+                        <!-- FRONT FACE -->
+                        <div class="card-front">
+                            <div class="card-left">
+                                <div class="left-tag">✦ Birthday Celebration ✦</div>
+                                <div class="left-name">
+                                    <span class="for-her">for my one &amp; only,</span>
+                                    <div class="name-main">April</div>
+                                    <span class="name-sub">Lavigne Canobas</span>
+                                </div>
+                                <div class="left-decor">
+                                    <div class="decor-gems">
+                                        <div class="gem"></div>
+                                        <div class="gem"></div>
+                                        <div class="gem"></div>
+                                    </div>
+                                    <div class="decor-line"></div>
+                                </div>
+                            </div>
+
+                            <div class="card-right">
+                                <div class="hb-title">Happy Birthday, my love 🌸</div>
+                                <div class="note-text">
+                                    Your day is all about you — every little moment, every smile, every bit of
+                                    happiness. I'm really lucky to celebrate someone as amazing as you. 💜
+                                </div>
+                                <div class="details-grid">
+                                    <div class="detail-item">
+                                        <span class="d-icon">📅</span>
+                                        <div>
+                                            <div class="d-label">Date</div>
+                                            <div class="d-val">Tuesday, April 7</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="d-icon">🕗</span>
+                                        <div>
+                                            <div class="d-label">Time</div>
+                                            <div class="d-val">8:00 PM – 9:00 PM</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="d-icon">📍</span>
+                                        <div>
+                                            <div class="d-label">Venue</div>
+                                            <div class="d-val">Skydeck360 Resto Bar Lounge</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="d-icon">👗</span>
+                                        <div>
+                                            <div class="d-label">Outfit</div>
+                                            <div class="d-val outfit-blue">Blue Attire <span class="blue-swatch"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Countdown Timer -->
+                                <div class="countdown">
+                                    <span class="cd-label">🎉</span>
+                                    <div class="cd-unit"><span id="cd-days">--</span><small>days</small></div>
+                                    <span class="cd-dot">:</span>
+                                    <div class="cd-unit"><span id="cd-hours">--</span><small>hrs</small></div>
+                                    <span class="cd-dot">:</span>
+                                    <div class="cd-unit"><span id="cd-mins">--</span><small>min</small></div>
+                                    <span class="cd-dot">:</span>
+                                    <div class="cd-unit"><span id="cd-secs">--</span><small>sec</small></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="card-back">
+                            <div class="back-stars">✦ &nbsp; ✦ &nbsp; ✦</div>
+                            <div class="back-title">A little something from the heart 💜</div>
+                            <div class="back-divider"></div>
+                            <div class="back-message">
+                                From the very first moment you came into my life,<br>
+                                you made everything softer, warmer, and more beautiful.<br><br>
+                                You are my calm in every storm, my reason to smile<br>
+                                on even the hardest of days. Loving you is the greatest<br>
+                                thing I have ever done — and I would choose you,<br>
+                                again and again, in every lifetime.<br><br>
+                                Tonight, let the stars celebrate you the way I do —<br>
+                                endlessly, completely, and with my whole heart. 🌸
+                            </div>
+                            <div class="back-divider"></div>
+                            <div class="back-sig-wrap">
+                                <span class="back-sig-forever">— yours, always and forever</span>
+                                <span class="back-sig-name">Love, Lance ♡</span>
+                            </div>
+                            <div class="back-flip-hint">✦ tap to go back ✦</div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Flip hint under card -->
+                <div class="flip-hint" id="flip-hint">✦ tap the card to reveal a surprise message ✦</div>
+            </div>
+
+        </div>
+
+        <!-- Add to Calendar — appears after envelope opens -->
+        <div class="cal-section" id="cal-section">
+            <a class="cal-btn"
+                href="https://www.google.com/calendar/render?action=TEMPLATE&text=April's+Birthday+Celebration+%F0%9F%92%9C&dates=20260407T120000Z%2F20260407T130000Z&details=You're+invited+to+celebrate+April+Lavigne+Canobas'+birthday!+%F0%9F%8E%82+Dress+code%3A+Blue+Attire.&location=Skydeck360+Resto+Bar+Lounge"
+                target="_blank" onclick="event.stopPropagation()">
+                <svg class="cal-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M3 9h18" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M8 2v3M16 2v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M8 13h2v2H8z" fill="currentColor" />
+                    <path d="M13 13h2v2h-2z" fill="currentColor" />
+                </svg>
+                Add to Calendar
+            </a>
+        </div>
+
+        <div class="hint" id="hint">
+            <span class="hint-arrow">✦</span>
+            Tap the envelope to open
+            <span class="hint-arrow">✦</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
